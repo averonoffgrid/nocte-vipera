@@ -1,52 +1,57 @@
 # Nocte Vipera
 
-**Ceiling-mounted thermal-array presence and position sensor for building automation.**
+**Ceiling-mounted thermal-array presence and position sensor for local building automation.**
 
-Vipera is a Nocte Systems project conceived to locate people within a room using a low-resolution infrared thermal array. The goal is to enable lighting and other local automations based on occupied areas, not just motion.
+Vipera uses a Melexis MLX90640 thermal array to detect warm objects and estimate room occupancy without a visible-light camera. Its original goal was to control lighting and other automations based on a person's location.
 
-> **Project status — source migration pending.** This repository is the public project home. The historical firmware and original design documentation have not yet been imported or reviewed. The Arduino/Processing example's file listing references the Melexis MLX90640 driver. Hardware revision, exact optics, wiring, original algorithm, protocol, and historical source redistribution permissions are not yet verified.
+**Status:** The 2019 beta source is now archived and statically reviewed. It implements basic full-frame presence detection, a diagnostic thermal-image viewer, and Modbus RTU reads. Position estimation, multiple zones and person counting are planned improvements, not features of the original firmware. Hardware and toolchain reproduction are pending; no verified flashable release is available.
 
-## Intended features
+## What's in this repository
 
-- Ceiling-facing-down passive thermal sensing; no visible-light camera.
-- Detect the presence of a person and estimate their location within the sensor's field of view, including the potential to detect a stationary person.
-- Configurable room zones for lighting, HVAC and other automations.
-- Local processing and minimal data publication by default: presence, zone and estimated position.
-- Future integration with Nocte Network Designer and Home Assistant; the original communication interface is not yet verified.
+- [Original Arduino beta firmware, 2019-12-10](legacy/2019-12-10/Example2_OutputToProcessing/Example2_OutputToProcessing.ino)
+- [Original Processing thermal viewer](legacy/2019-12-10/Example2_OutputToProcessing/MLXHeatCam/MLXHeatCam.pde)
+- [Legacy firmware analysis and setup guide](docs/legacy-firmware.md)
+- [Modbus RTU register map](docs/modbus-rtu.md)
+- [Proposed localization and Nocte integration](docs/concept.md)
+- [Migration and validation status](docs/source-migration.md)
+- [Third-party notices and licenses](NOTICE.md)
 
-## How it is intended to work
+Both imported archives contained precisely the same nine source files. A single historical snapshot preserves their bytes; the original SHA-256 checksums are recorded [here](legacy/2019-12-10/SHA256SUMS).
+
+## What the beta does
+
+| Feature | Legacy implementation |
+|---|---|
+| Thermal sensor | MLX90640, 32 × 24 = 768 temperature values |
+| I²C | 7-bit address 0x33; configured bus 800 kHz |
+| Sensor refresh | Configured 16 Hz (not measured complete-frame rate) |
+| Presence | True when at least 10 pixels are >4 °C warmer than the frame minimum |
+| Presence output | Digital pin 13, active high |
+| Modbus RTU | Serial1, unit 100, 9600 baud, direction control pin 4 |
+| Temperature registers | FC03, zero-based addresses 0–767, temperature × 100 |
+| Presence coil | FC01, zero-based address 0 |
+| Visualizer | Serial CSV / Processing, nominal 115200 baud |
+
+The upstream example targets Teensy 3.1 or later; the actual Vipera controller and optics are not established by the archive. Do not assume a board pinout or power topology. 
+
+## Roadmap
 
 ```mermaid
 flowchart TD
-    A[Infrared thermal array] --> B[Calibrated temperature matrix]
-    B --> C[Background model and thermal segmentation]
-    C --> D[Candidate positions and tracking]
-    D --> E[Room coordinate mapping and zone logic]
-    E --> F[Local Nocte automations]
-    E --> G[Home Assistant integration]
+    A[MLX90640 temperature matrix] --> B[Calibrated frames]
+    B --> C[Adaptive background and thermal segmentation]
+    C --> D[Person candidate centroids and tracking]
+    D --> E[Calibrated room coordinates and zones]
+    E --> F[Local Nocte Network Designer bindings]
+    E --> G[Home Assistant entities]
 ```
 
-This diagram is a proposed architecture, not a reconstruction of the original firmware.
-
-## Sensor reference
-
-The Melexis MLX90640 is a 32 × 24-pixel (768-element) thermal array with I²C. It is offered with 55° × 35° and 110° × 75° nominal fields of view. See the [manufacturer datasheet](https://www.melexis.com/-/media/files/documents/datasheets/mlx90640-datasheet-melexis.pdf) and [manufacturer driver](https://github.com/melexis/mlx90640-library). The installed optical variant must be confirmed from the original hardware.
-
-## Development
-
-- [Technical concept and validation plan](docs/concept.md)
-- [Source migration checklist](docs/source-migration.md)
-
-Firmware build instructions and pin mappings will be added only after the actual source and hardware have been inspected. This repository does not yet contain a flashable firmware release.
+This diagram represents the intended next-generation architecture, not the original beta algorithm.
 
 ## License
 
-New original project contributions are licensed under [MIT](LICENSE). Historical sources and third-party libraries are subject to their own verified terms; the repository license does not relicense them.
-
----
+New original project contributions are MIT-licensed. Historical sources include code from SparkFun (MIT), Melexis (Apache-2.0) and ArduinoModbusSlave (ISC). Their respective notices and licenses apply; see [NOTICE.md](NOTICE.md).
 
 ## PL — Nocte Vipera
 
-Sufitowy czujnik obecności i położenia oparty na matrycy termicznej IR. Ma umożliwić sterowanie oświetleniem i pozostałą automatyką w zależności od miejsca przebywania człowieka, a nie wyłącznie od wykrycia ruchu. 
-
-Projekt jest na etapie migracji źródeł. Dokumentacja techniczna i firmware z pierwotnego projektu zostaną dodane po weryfikacji; przedstawiona architektura stanowi plan dalszego rozwoju, a nie potwierdzony opis starego oprogramowania.
+Sufitowy czujnik obecności i położenia oparty na matrycy termicznej IR. Oryginalny firmware Beta wykrywa obecność w jednym polu, przekazuje temperaturę każdego z 768 pikseli po Modbus RTU i współpracuje z wizualizatorem Processing. Kolejny etap to lokalizacja człowieka, strefy pomieszczenia oraz powiązania z automatyką Nocte i Home Assistant. Kod historyczny zachowano bez zmian funkcjonalnych; nie potwierdzono jeszcze kompilacji ani działania na rzeczywistym sprzęcie.

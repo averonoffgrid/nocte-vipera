@@ -1,0 +1,2 @@
+# Preserve the original archived source bytes (mixed historical EOL styles).
+legacy/2019-12-10/** -text
