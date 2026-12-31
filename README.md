@@ -1,5 +1,7 @@
 # Nocte Vipera
 
+> **NEW — Vipera R2.0 EVT (31 December 2026):** [design and firmware](v2/README.md) · [KiCad & manufacturing](v2/hardware/) · [ESPHome](v2/firmware/) · [Home Assistant zone editor](v2/home-assistant/) · [3D printable enclosure](v2/mechanical/). R2 is a compiled, electrically rule-checked engineering prototype; hardware and live Home Assistant validation are pending. The 2019 archive below remains unchanged.
+
 **Ceiling-mounted thermal-array presence and position sensor for local building automation.**
 
 Vipera uses a Melexis MLX90640 thermal array to detect warm objects and estimate room occupancy without a visible-light camera. Its original goal was to control lighting and other automations based on a person's location.

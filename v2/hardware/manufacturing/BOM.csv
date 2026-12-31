@@ -1,0 +1,14 @@
+Designators,Quantity,Value,Manufacturer,MPN,Footprint,Side,Mount,Notes
+U1,1,ESP32-S3-MINI-1-N8,Espressif,ESP32-S3-MINI-1-N8,RF_Module:ESP32-S2-MINI-1,F,SMT,"MCU module 8 MB flash, PCB antenna"
+U2,1,MLX90640ESF-BAA-000-TU,Melexis,MLX90640ESF-BAA-000-TU,Vipera:MLX90640_BAA_TO39,F,THT,"Bare 110x75 deg IR array, THT selective solder"
+U3,1,R-78K3.3-1.0,RECOM,R-78K3.3-1.0,Vipera:RECOM_R78K_SIP3,B,THT,"4.5-36 V input, 3.3 V/1 A, non-isolated"
+F1,1,500mA 63V,AEM,F1206FA0500V063TM,Fuse:Fuse_1206_3216Metric,F,SMT,AEM 1206 63VDC fuse
+D1,1,SS36,Vishay / approved equivalent,SS36,Diode_SMD:D_SMA,F,SMT,"60V Schottky, reverse polarity"
+C1,1,33uF 50V,Nichicon,UWT1H330MCL1GS,Capacitor_SMD:CP_Elec_6.3x7.7,B,SMT,Input bulk 6.3x7.7mm
+"C2,C7",2,22uF 10V,Murata,GRM31CR71A226KE15L,Capacitor_SMD:C_1206_3216Metric,F,SMT,ESP supply bulk
+"C3,C6",2,100nF,Murata,GRM188R71C104KA01D,Capacitor_SMD:C_0603_1608Metric,F,SMT,MCU decoupling
+"R1,R2",2,10k,Yageo,RC0603FR-0710KL,Resistor_SMD:R_0603_1608Metric,F,SMT,GPIO0 pull-up
+C4,1,1uF,Murata,GRM188R71C105KA12D,Capacitor_SMD:C_0603_1608Metric,F,SMT,EN RC delay
+"R3,R4",2,2.2k,Yageo,RC0603FR-072K2L,Resistor_SMD:R_0603_1608Metric,F,SMT,I2C pull-up
+FB1,1,600R @100MHz,Murata,BLM18AG601SN1D,Resistor_SMD:R_0603_1608Metric,F,SMT,Ferrite bead; remove if rail noise/voltage out of spec
+C5,1,10uF 10V,Murata,GRM31CR71A106KA01L,Capacitor_SMD:C_1206_3216Metric,F,SMT,MLX local bulk

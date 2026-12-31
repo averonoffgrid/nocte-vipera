@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Vipera")(type "KiCad")(uri "${KIPRJMOD}/Vipera.pretty")(options "")(descr "Vipera verified mechanical footprints"))
+)

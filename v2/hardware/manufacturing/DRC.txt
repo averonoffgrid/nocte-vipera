@@ -1,0 +1,26 @@
+** Drc report for Vipera.kicad_pcb **
+** Created on 2026-12-31T16:47:27 **
+** Report includes: Errors, Warnings **
+
+** Found 2 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(86.8304 mm, 78.7500 mm): Segment on Edge.Cuts
+    @(92.2000 mm, 94.5500 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(86.8304 mm, 78.7500 mm): Segment on Edge.Cuts
+    @(107.8000 mm, 73.8500 mm): Segment of U1 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

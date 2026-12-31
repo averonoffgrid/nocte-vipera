@@ -1,0 +1,3 @@
+Ref,Value,PosX_mm,PosY_mm,Rotation,Side,Pin1
+U2,MLX90640ESF-BAA-000-TU,100,-100,0,top,"SDA, square pad, tab toward antenna"
+U3,R-78K3.3-1.0,100,-115,0,bottom,"VIN_PROT, square pad, verify against PCB"
